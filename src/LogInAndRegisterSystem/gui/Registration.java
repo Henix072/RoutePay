@@ -4,153 +4,156 @@
  */
 package LogInAndRegisterSystem.gui;
 
-
 /**
  *
  * @author rinx
  */
-
 import Effects.RoundedPanel;
 import java.awt.*;
 import javax.swing.*;
 import javax.swing.border.Border;
 import LogInAndRegisterSystem.gui.LogInAndRegistration;
+import java.util.ArrayList;
+import javax.swing.JOptionPane;
 
 public class Registration extends RoundedPanel {
+
+    public static ArrayList<String[]> accounts = new ArrayList<>();
 
     /**
      * Creates new form Registration
      */
     private LogInAndRegistration main;
+
     public Registration() {
         initComponents();
-        
+
         //PADDING FOR TEXT FIELDS
         Border fieldBorder = BorderFactory.createCompoundBorder(
-        BorderFactory.createLineBorder(Color.BLACK, 1),
-        BorderFactory.createEmptyBorder(0, 12, 0, 12));     
+                BorderFactory.createLineBorder(Color.BLACK, 1),
+                BorderFactory.createEmptyBorder(0, 12, 0, 12));
 
         txtName.setBorder(fieldBorder);
         txtEmail.setBorder(fieldBorder);
         txtUser.setBorder(fieldBorder);
         pwd.setBorder(fieldBorder);
         pwdReEnter.setBorder(fieldBorder);
-        
+
         //PLACEHOLDER FOR FULL NAME TEXT FIELD
         txtName.setText("Full Name");
         txtName.setForeground(Color.gray);
-        
+
         txtName.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override
-            public void focusGained(java.awt.event.FocusEvent evt){
-                if(txtName.getText().equals("Full Name")){
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                if (txtName.getText().equals("Full Name")) {
                     txtName.setText("");
                     txtName.setForeground(Color.black);
                 }
             }
-            
+
             @Override
-            public void focusLost(java.awt.event.FocusEvent evt){
-                if(txtName.getText().isEmpty()){
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (txtName.getText().isEmpty()) {
                     txtName.setText("Full Name");
                     txtName.setForeground(Color.gray);
                 }
             }
         });
-        
+
         //PLACEHOLDER FOR EMAIL TEXT FIELD
         txtEmail.setText("Email");
         txtEmail.setForeground(Color.gray);
-        
-        txtEmail.addFocusListener(new java.awt.event.FocusAdapter(){
+
+        txtEmail.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override
-            public void focusGained(java.awt.event.FocusEvent evt){
-                if(txtEmail.getText().equals("Email")){
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                if (txtEmail.getText().equals("Email")) {
                     txtEmail.setText("");
                     txtEmail.setForeground(Color.gray);
                 }
             }
-            
+
             @Override
-            public void focusLost(java.awt.event.FocusEvent evt){
-                if(txtEmail.getText().isEmpty()){
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (txtEmail.getText().isEmpty()) {
                     txtEmail.setText("Email");
                     txtEmail.setForeground(Color.gray);
                 }
             }
         });
-        
+
         //PLACEHOLDER FOR USERNAME TEXT FIELD
         txtUser.setText("Username");
         txtUser.setForeground(Color.gray);
-        
+
         txtUser.addFocusListener(new java.awt.event.FocusAdapter() {
-            
+
             @Override
-            public void focusGained(java.awt.event.FocusEvent evt){
-                if(txtUser.getText().equals("Username")) {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                if (txtUser.getText().equals("Username")) {
                     txtUser.setText("");
                     txtUser.setForeground(Color.black);
                 }
             }
-            
+
             @Override
-            public void focusLost(java.awt.event.FocusEvent evt){
-                if(txtUser.getText().isEmpty()){
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (txtUser.getText().isEmpty()) {
                     txtUser.setText("Username");
                     txtUser.setForeground(Color.gray);
                 }
             }
         });
-        
+
         //PLACEHOLDER FOR PASSWORD TEXT FIELD
         pwd.setText("Password");
         pwd.setEchoChar((char) 0);
         pwd.setForeground(Color.gray);
-        
+
         pwd.addFocusListener(new java.awt.event.FocusAdapter() {
-           
+
             @Override
-            public void focusGained(java.awt.event.FocusEvent evt){
+            public void focusGained(java.awt.event.FocusEvent evt) {
                 String password = new String(pwd.getPassword());
-                
-                if(password.equals("Password")){
+
+                if (password.equals("Password")) {
                     pwd.setText("");
                     pwd.setEchoChar('•');
                     pwd.setForeground(Color.black);
                 }
             }
-            
+
             @Override
-            public void focusLost(java.awt.event.FocusEvent evt){
-                if(pwd.getPassword().length == 0){
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (pwd.getPassword().length == 0) {
                     pwd.setText("Password");
                     pwd.setEchoChar((char) 0);
                     pwd.setForeground(Color.gray);
                 }
             }
         });
-        
+
         //PLACEHOLDER FOR RE-ENTER PASSWORD TXT FIELD
         pwdReEnter.setText("Re-Enter Password");
         pwdReEnter.setEchoChar((char) 0);
         pwdReEnter.setForeground(Color.gray);
-        
+
         pwdReEnter.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override
-            public void focusGained(java.awt.event.FocusEvent evt){
+            public void focusGained(java.awt.event.FocusEvent evt) {
                 String reEnter = new String(pwdReEnter.getPassword());
-                
-                if(reEnter.equals("Re-Enter Password")){
+
+                if (reEnter.equals("Re-Enter Password")) {
                     pwdReEnter.setText("");
                     pwdReEnter.setEchoChar('•');
                     pwdReEnter.setForeground(Color.black);
                 }
             }
-            
+
             @Override
-            public void focusLost(java.awt.event.FocusEvent evt){
-                if(pwdReEnter.getPassword().length == 0){
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                if (pwdReEnter.getPassword().length == 0) {
                     pwdReEnter.setText("Re-Enter Password");
                     pwdReEnter.setEchoChar((char) 0);
                     pwdReEnter.setForeground(Color.gray);
@@ -230,12 +233,14 @@ public class Registration extends RoundedPanel {
         btnRegister.setForeground(new java.awt.Color(255, 255, 255));
         btnRegister.setText("Register");
         btnRegister.setBorder(null);
+        btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
         btnClear.setBackground(new java.awt.Color(0, 153, 255));
         btnClear.setFont(new java.awt.Font("URW Gothic", 1, 18)); // NOI18N
         btnClear.setForeground(new java.awt.Color(255, 255, 255));
         btnClear.setText("Clear");
         btnClear.setBorder(null);
+        btnClear.addActionListener(this::btnClearActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -299,6 +304,49 @@ public class Registration extends RoundedPanel {
         // TODO add your handling code here:
         lblLogIn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
     }//GEN-LAST:event_lblLogInMouseEntered
+
+    private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
+        String fullname = txtName.getText();
+        String email = txtEmail.getText();
+        String username = txtUser.getText();
+        String pass = new String(pwd.getPassword());
+        String re_pass = new String(pwdReEnter.getPassword());
+
+        //incomplete
+        if (fullname.trim().isEmpty() || email.trim().isEmpty() || username.trim().isEmpty()
+                || pass.isEmpty() || re_pass.isEmpty()) {
+
+            JOptionPane.showMessageDialog(this, "Please complete all fields!");
+            return;
+        }
+
+        //duplicate
+        for (String[] account : accounts) {
+            if (account[0].equalsIgnoreCase(username)) {
+                JOptionPane.showMessageDialog(this, "Username already exists");
+                return;
+            }
+        }
+
+        //pass
+        if (!pass.equals(re_pass)) {
+            JOptionPane.showMessageDialog(this, "Passwords do not match!");
+
+            return;
+        }
+
+        // Save account
+        accounts.add(new String[]{username, pass, fullname});
+        JOptionPane.showMessageDialog(this, "Registration Successful! Welcome, " + fullname);                        // TODO add your handling code here:
+    }//GEN-LAST:event_btnRegisterActionPerformed
+
+    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
+        txtName.setText("");
+        txtEmail.setText("");
+        txtUser.setText("");
+        pwd.setText("");
+        pwdReEnter.setText("");        // TODO add your handling code here:
+    }//GEN-LAST:event_btnClearActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

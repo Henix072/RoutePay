@@ -29,7 +29,8 @@ public class LogIn extends RoundedPanel{
         BorderFactory.createEmptyBorder(0, 12, 0, 12));     
 
         txtUser.setBorder(fieldBorder);
-        pwd.setBorder(fieldBorder);
+        txtpwd.setBorder(fieldBorder);
+        txtpwd.setEchoChar((char) 0);
        
         //PLACEHOLDER FOR USERNAME TEXT FIELD
         txtUser.setText("Username");
@@ -55,29 +56,29 @@ public class LogIn extends RoundedPanel{
         });
         
         //PLACEHOLDER FOR PASSWORD TEXT FIELD
-        pwd.setText("Password");
-        pwd.setEchoChar((char) 0);
-        pwd.setForeground(Color.gray);
+        txtpwd.setText("Password");
+        txtpwd.setEchoChar((char) 0);
+        txtpwd.setForeground(Color.gray);
         
-        pwd.addFocusListener(new java.awt.event.FocusAdapter() {
+        txtpwd.addFocusListener(new java.awt.event.FocusAdapter() {
            
             @Override
             public void focusGained(java.awt.event.FocusEvent evt){
-                String password = new String(pwd.getPassword());
+                String password = new String(txtpwd.getPassword());
                 
                 if(password.equals("Password")){
-                    pwd.setText("");
-                    pwd.setEchoChar('•');
-                    pwd.setForeground(Color.black);
+                    txtpwd.setText("");
+                    txtpwd.setEchoChar('•');
+                    txtpwd.setForeground(Color.black);
                 }
             }
             
             @Override
             public void focusLost(java.awt.event.FocusEvent evt){
-                if(pwd.getPassword().length == 0){
-                    pwd.setText("Password");
-                    pwd.setEchoChar((char) 0);
-                    pwd.setForeground(Color.gray);
+                if(txtpwd.getPassword().length == 0){
+                    txtpwd.setText("Password");
+                    txtpwd.setEchoChar((char) 0);
+                    txtpwd.setForeground(Color.gray);
                 }
             }
         });
@@ -101,7 +102,7 @@ public class LogIn extends RoundedPanel{
         lblLogIn = new javax.swing.JLabel();
         lblDescReg = new javax.swing.JLabel();
         txtUser = new javax.swing.JTextField();
-        pwd = new javax.swing.JPasswordField();
+        txtpwd = new javax.swing.JPasswordField();
         btnSignIn = new javax.swing.JButton();
         chkShowPass = new javax.swing.JCheckBox();
         lblClickHere = new javax.swing.JLabel();
@@ -113,7 +114,7 @@ public class LogIn extends RoundedPanel{
 
         lblLogIn.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblLogIn.setForeground(new java.awt.Color(0, 153, 204));
-        lblLogIn.setText("Log In");
+        lblLogIn.setText("Log Into RoutePay");
 
         lblDescReg.setFont(new java.awt.Font("Liberation Sans", 0, 17)); // NOI18N
         lblDescReg.setText("Not registered?");
@@ -121,21 +122,40 @@ public class LogIn extends RoundedPanel{
         txtUser.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
         txtUser.setText("Username");
         txtUser.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtUser.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtUserFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtUserFocusLost(evt);
+            }
+        });
         txtUser.addActionListener(this::txtUserActionPerformed);
 
-        pwd.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
-        pwd.setText("Password");
-        pwd.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
-        pwd.addActionListener(this::pwdActionPerformed);
+        txtpwd.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
+        txtpwd.setForeground(new java.awt.Color(204, 204, 204));
+        txtpwd.setText("Enter password");
+        txtpwd.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtpwd.addFocusListener(new java.awt.event.FocusAdapter() {
+            public void focusGained(java.awt.event.FocusEvent evt) {
+                txtpwdFocusGained(evt);
+            }
+            public void focusLost(java.awt.event.FocusEvent evt) {
+                txtpwdFocusLost(evt);
+            }
+        });
+        txtpwd.addActionListener(this::txtpwdActionPerformed);
 
         btnSignIn.setBackground(new java.awt.Color(0, 153, 255));
         btnSignIn.setFont(new java.awt.Font("URW Gothic", 1, 24)); // NOI18N
         btnSignIn.setForeground(new java.awt.Color(255, 255, 255));
         btnSignIn.setText("Sign in");
         btnSignIn.setHorizontalTextPosition(javax.swing.SwingConstants.CENTER);
+        btnSignIn.addActionListener(this::btnSignInActionPerformed);
 
         chkShowPass.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
         chkShowPass.setText("Show Password");
+        chkShowPass.addActionListener(this::chkShowPassActionPerformed);
 
         lblClickHere.setFont(new java.awt.Font("Liberation Sans", 0, 17)); // NOI18N
         lblClickHere.setForeground(new java.awt.Color(0, 153, 204));
@@ -165,15 +185,18 @@ public class LogIn extends RoundedPanel{
                             .addGap(48, 48, 48)
                             .addComponent(btnSignIn, javax.swing.GroupLayout.DEFAULT_SIZE, 310, Short.MAX_VALUE))
                         .addGroup(pnlBgLayout.createSequentialGroup()
-                            .addGap(23, 23, 23)
-                            .addGroup(pnlBgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                .addComponent(pwd)
-                                .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                        .addGroup(pnlBgLayout.createSequentialGroup()
-                            .addComponent(lblDescReg)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                            .addComponent(lblClickHere))
-                        .addComponent(lblLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 89, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(pnlBgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                .addGroup(pnlBgLayout.createSequentialGroup()
+                                    .addGap(23, 23, 23)
+                                    .addGroup(pnlBgLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                        .addComponent(txtpwd)
+                                        .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 370, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                .addGroup(pnlBgLayout.createSequentialGroup()
+                                    .addComponent(lblDescReg)
+                                    .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                    .addComponent(lblClickHere))
+                                .addComponent(lblLogIn, javax.swing.GroupLayout.PREFERRED_SIZE, 248, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGap(0, 0, Short.MAX_VALUE)))
                     .addContainerGap(56, Short.MAX_VALUE)))
         );
         pnlBgLayout.setVerticalGroup(
@@ -193,7 +216,7 @@ public class LogIn extends RoundedPanel{
                     .addGap(18, 18, 18)
                     .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(29, 29, 29)
-                    .addComponent(pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtpwd, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addGap(64, 64, 64)
                     .addComponent(btnSignIn, javax.swing.GroupLayout.PREFERRED_SIZE, 63, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addContainerGap(76, Short.MAX_VALUE)))
@@ -213,23 +236,91 @@ public class LogIn extends RoundedPanel{
         );
     }// </editor-fold>//GEN-END:initComponents
 
-    private void txtUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUserActionPerformed
+    private void lblClickHereMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblClickHereMouseEntered
         // TODO add your handling code here:
-    }//GEN-LAST:event_txtUserActionPerformed
-
-    private void pwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_pwdActionPerformed
-        // TODO add your handling code here:
-    }//GEN-LAST:event_pwdActionPerformed
+        lblClickHere.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+    }//GEN-LAST:event_lblClickHereMouseEntered
 
     private void lblClickHereMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblClickHereMouseClicked
         // TODO add your handling code here:
         main.slide(true);
     }//GEN-LAST:event_lblClickHereMouseClicked
 
-    private void lblClickHereMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblClickHereMouseEntered
+    private void txtpwdActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtpwdActionPerformed
         // TODO add your handling code here:
-        lblClickHere.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-    }//GEN-LAST:event_lblClickHereMouseEntered
+    }//GEN-LAST:event_txtpwdActionPerformed
+
+    private void txtUserActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtUserActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUserActionPerformed
+
+    private void txtUserFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUserFocusGained
+            if (txtUser.getText().equals("Enter username")) {
+        txtUser.setText("");
+        txtUser.setForeground(java.awt.Color.BLACK);
+    }        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUserFocusGained
+
+    private void txtpwdFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtpwdFocusLost
+             String current = new String(txtpwd.getPassword());
+    if (current.trim().isEmpty()) {
+        txtpwd.setEchoChar((char) 0);
+        txtpwd.setText("Enter password");
+        txtpwd.setForeground(java.awt.Color.GRAY);
+    }       // TODO add your handling code here:
+    }//GEN-LAST:event_txtpwdFocusLost
+
+    private void txtUserFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtUserFocusLost
+        if (txtUser.getText().trim().isEmpty()) {
+        txtUser.setText("Enter username");
+        txtUser.setForeground(java.awt.Color.GRAY);
+    }        // TODO add your handling code here:
+    }//GEN-LAST:event_txtUserFocusLost
+
+    private void txtpwdFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_txtpwdFocusGained
+        String current = new String(txtpwd.getPassword());
+    if (current.equals("Enter password")) {
+        txtpwd.setText("");
+        txtpwd.setForeground(java.awt.Color.BLACK);
+        if (!chkShowPass.isSelected()) {
+            txtpwd.setEchoChar('•');
+        }
+    }        // TODO add your handling code here:
+    }//GEN-LAST:event_txtpwdFocusGained
+
+    private void chkShowPassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPassActionPerformed
+            String current = new String(txtpwd.getPassword());
+    if (current.equals("Enter password")) {
+        txtpwd.setEchoChar((char) 0);
+        return;
+    }
+    if (chkShowPass.isSelected()) {
+        txtpwd.setEchoChar((char) 0);
+    } else {
+        txtpwd.setEchoChar('•');
+    }        // TODO add your handling code here:
+    }//GEN-LAST:event_chkShowPassActionPerformed
+
+    private void btnSignInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSignInActionPerformed
+        String user = txtUser.getText().trim();
+    String pwd = new String(txtpwd.getPassword());
+
+    if (user.isEmpty() || user.equals("Enter username")
+            || pwd.isEmpty() || pwd.equals("Enter password")) {
+        javax.swing.JOptionPane.showMessageDialog(
+            this,
+            "Please enter both username and password.",
+            "Missing Input",
+            javax.swing.JOptionPane.WARNING_MESSAGE
+        );
+        return;
+    }
+
+    // TODO: Wire up UserStore and open the next screen 
+    // if (UserStore.validateLogin(user, pwd)) {
+    //     javax.swing.JOptionPane.showMessageDialog(this, "Login successful!");
+    // }        // TODO add your handling code here:
+    }//GEN-LAST:event_btnSignInActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -239,7 +330,7 @@ public class LogIn extends RoundedPanel{
     private javax.swing.JLabel lblDescReg;
     private javax.swing.JLabel lblLogIn;
     private javax.swing.JPanel pnlBg;
-    private javax.swing.JPasswordField pwd;
     private javax.swing.JTextField txtUser;
+    private javax.swing.JPasswordField txtpwd;
     // End of variables declaration//GEN-END:variables
 }
