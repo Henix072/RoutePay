@@ -303,9 +303,9 @@ public class LogIn extends RoundedPanel{
 
     private void btnSignInActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSignInActionPerformed
         String user = txtUser.getText().trim();
-    String pwd = new String(txtpwd.getPassword());
+        String pwd = new String(txtpwd.getPassword());
 
-    if (user.isEmpty() || user.equals("Enter username")
+        if (user.isEmpty() || user.equals("Enter username")
             || pwd.isEmpty() || pwd.equals("Enter password")) {
         javax.swing.JOptionPane.showMessageDialog(
             this,

@@ -70,7 +70,7 @@ public class Registration extends RoundedPanel {
             public void focusGained(java.awt.event.FocusEvent evt) {
                 if (txtLName.getText().equals("Last Name")) {
                     txtLName.setText("");
-                    txtLName.setForeground(Color.gray);
+                    txtLName.setForeground(Color.black);
                 }
             }
 
@@ -185,7 +185,7 @@ public class Registration extends RoundedPanel {
         pwd = new javax.swing.JPasswordField();
         pwdReEnter = new javax.swing.JPasswordField();
         btnRegister = new javax.swing.JButton();
-        btnClear = new javax.swing.JButton();
+        chkShowPass = new javax.swing.JCheckBox();
 
         setBackground(new java.awt.Color(255, 255, 255));
 
@@ -235,12 +235,9 @@ public class Registration extends RoundedPanel {
         btnRegister.setBorder(null);
         btnRegister.addActionListener(this::btnRegisterActionPerformed);
 
-        btnClear.setBackground(new java.awt.Color(0, 153, 255));
-        btnClear.setFont(new java.awt.Font("URW Gothic", 1, 18)); // NOI18N
-        btnClear.setForeground(new java.awt.Color(255, 255, 255));
-        btnClear.setText("Clear");
-        btnClear.setBorder(null);
-        btnClear.addActionListener(this::btnClearActionPerformed);
+        chkShowPass.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
+        chkShowPass.setText("Show Password");
+        chkShowPass.addActionListener(this::chkShowPassActionPerformed);
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
         this.setLayout(layout);
@@ -262,10 +259,8 @@ public class Registration extends RoundedPanel {
                             .addGap(38, 38, 38)
                             .addComponent(txtLName, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(pwdReEnter)
-                        .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addComponent(btnRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                            .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 186, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                        .addComponent(btnRegister, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(chkShowPass, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap(49, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -287,11 +282,11 @@ public class Registration extends RoundedPanel {
                 .addComponent(pwd, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
                 .addComponent(pwdReEnter, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnClear, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap(41, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(chkShowPass, javax.swing.GroupLayout.PREFERRED_SIZE, 40, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(btnRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(28, 28, 28))
         );
     }// </editor-fold>//GEN-END:initComponents
 
@@ -312,44 +307,81 @@ public class Registration extends RoundedPanel {
         String pass = new String(pwd.getPassword());
         String re_pass = new String(pwdReEnter.getPassword());
 
-        //incomplete
+        //duplicate
+        boolean exist = false;
+        for (String[] account : accounts) {
+            if (account[0].equalsIgnoreCase(username)) {
+                exist = true;
+                break;
+            }
+        }
+        
+        //incomplete & placeholder
         if (fName.trim().isEmpty() || lName.trim().isEmpty() || username.trim().isEmpty()
-                || pass.isEmpty() || re_pass.isEmpty()) {
+                || pass.isEmpty() || re_pass.isEmpty() || fName.equals("First Name") 
+                || lName.equals("Last Name") || username.equals("Username") 
+                ||pass.equals("Password") || re_pass.equals("Re-Enter Password")) {
 
             JOptionPane.showMessageDialog(this, "Please complete all fields!");
             return;
-        } else{
-            // Save account
-            accounts.add(new String[]{username, pass, fName, lName});
-            JOptionPane.showMessageDialog(this, "Registration Successful! Welcome, " + fName + " " + lName);
-        }
-        
-        //duplicate
-        for (String[] account : accounts) {
-            if (account[0].equalsIgnoreCase(username)) {
-                JOptionPane.showMessageDialog(this, "Username already exists");
-                return;
-            }
-        }
-
+            
+        //duplication
+        } else if(exist){
+            JOptionPane.showMessageDialog(this, "Username already exists");
+            txtUser.setText("Username");
+            txtUser.setForeground(Color.GRAY);
+            
         //pass
-        if (!pass.equals(re_pass)) {
+        } else if(!pass.equals(re_pass)){
             JOptionPane.showMessageDialog(this, "Passwords do not match!");
+        
+        // Save account
+        }else{
+            accounts.add(new String[]{username, pass, fName, lName});
+            JOptionPane.showMessageDialog(this, "Registration Successful! You may go now to Log In, " + fName + " " + lName);
+            txtUser.setText("Username");
+            txtUser.setForeground(Color.GRAY);
+            
+            txtFName.setText("First Name");
+            txtFName.setForeground(Color.GRAY);
+            
+            txtLName.setText("Last Name");
+            txtLName.setForeground(Color.GRAY);
+            
+            pwd.setEchoChar((char) 0);
+            pwd.setText("Password");
+            pwd.setForeground(Color.GRAY);
+            
+            pwdReEnter.setEchoChar((char) 0);
+            pwdReEnter.setText("Re-Enter Password");
+            pwdReEnter.setForeground(Color.GRAY);
+            
+            chkShowPass.setSelected(false);
         }
     }//GEN-LAST:event_btnRegisterActionPerformed
 
-    private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        txtFName.setText("");
-        txtLName.setText("");
-        txtUser.setText("");
-        pwd.setText("");
-        pwdReEnter.setText("");        // TODO add your handling code here:
-    }//GEN-LAST:event_btnClearActionPerformed
+    private void chkShowPassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_chkShowPassActionPerformed
+        String shwPwd = new String(pwd.getPassword());
+        String shwRePwd = new String(pwdReEnter.getPassword());
+        
+        if (shwPwd.equals("Enter password") && shwRePwd.equals("Re-Enter Password")) {
+            pwd.setEchoChar((char) 0);
+            pwdReEnter.setEchoChar((char) 0);
+            return;
+        }
+        if (chkShowPass.isSelected()) {
+            pwd.setEchoChar((char) 0);
+            pwdReEnter.setEchoChar((char) 0);
+        } else {
+            pwd.setEchoChar('•');
+            pwdReEnter.setEchoChar('•');
+        }        // TODO add your handling code here:
+    }//GEN-LAST:event_chkShowPassActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JButton btnClear;
     private javax.swing.JButton btnRegister;
+    private javax.swing.JCheckBox chkShowPass;
     private javax.swing.JLabel lblDescLogIn;
     private javax.swing.JLabel lblLogIn;
     private javax.swing.JLabel lblRegistration;

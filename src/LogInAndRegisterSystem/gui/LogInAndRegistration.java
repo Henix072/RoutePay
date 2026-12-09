@@ -62,7 +62,7 @@ public class LogInAndRegistration extends javax.swing.JFrame {
         
         logIn.setBounds(0, 0, PANEL_W, H);
         registration.setBounds(PANEL_W, 0, PANEL_W, H);
-        cover.setBounds(PANEL_W, 0, PANEL_W, H);
+        cover.setBounds(0, 0, PANEL_W, H);
         
         pnlContainer.add(cover);
         pnlContainer.add(logIn);
@@ -72,7 +72,7 @@ public class LogInAndRegistration extends javax.swing.JFrame {
         getContentPane().revalidate();
         getContentPane().repaint();
         
-        registration.setVisible(false);
+        logIn.setVisible(false);
     }
     
     void slide(boolean toRegistration) {
