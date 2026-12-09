@@ -60,9 +60,6 @@ public class LogInAndRegistration extends javax.swing.JFrame {
         cover = new JPanel();
         cover.setBackground(new Color(52, 152, 219));
         
-        logIn.setRadius(30);
-        registration.setRadius(30);
-        
         logIn.setBounds(0, 0, PANEL_W, H);
         registration.setBounds(PANEL_W, 0, PANEL_W, H);
         cover.setBounds(PANEL_W, 0, PANEL_W, H);

@@ -33,52 +33,52 @@ public class Registration extends RoundedPanel {
                 BorderFactory.createLineBorder(Color.BLACK, 1),
                 BorderFactory.createEmptyBorder(0, 12, 0, 12));
 
-        txtName.setBorder(fieldBorder);
-        txtEmail.setBorder(fieldBorder);
+        txtFName.setBorder(fieldBorder);
+        txtLName.setBorder(fieldBorder);
         txtUser.setBorder(fieldBorder);
         pwd.setBorder(fieldBorder);
         pwdReEnter.setBorder(fieldBorder);
 
         //PLACEHOLDER FOR FULL NAME TEXT FIELD
-        txtName.setText("Full Name");
-        txtName.setForeground(Color.gray);
+        txtFName.setText("First Name");
+        txtFName.setForeground(Color.gray);
 
-        txtName.addFocusListener(new java.awt.event.FocusAdapter() {
+        txtFName.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override
             public void focusGained(java.awt.event.FocusEvent evt) {
-                if (txtName.getText().equals("Full Name")) {
-                    txtName.setText("");
-                    txtName.setForeground(Color.black);
+                if (txtFName.getText().equals("First Name")) {
+                    txtFName.setText("");
+                    txtFName.setForeground(Color.black);
                 }
             }
 
             @Override
             public void focusLost(java.awt.event.FocusEvent evt) {
-                if (txtName.getText().isEmpty()) {
-                    txtName.setText("Full Name");
-                    txtName.setForeground(Color.gray);
+                if (txtFName.getText().isEmpty()) {
+                    txtFName.setText("First Name");
+                    txtFName.setForeground(Color.gray);
                 }
             }
         });
 
         //PLACEHOLDER FOR EMAIL TEXT FIELD
-        txtEmail.setText("Email");
-        txtEmail.setForeground(Color.gray);
+        txtLName.setText("Last Name");
+        txtLName.setForeground(Color.gray);
 
-        txtEmail.addFocusListener(new java.awt.event.FocusAdapter() {
+        txtLName.addFocusListener(new java.awt.event.FocusAdapter() {
             @Override
             public void focusGained(java.awt.event.FocusEvent evt) {
-                if (txtEmail.getText().equals("Email")) {
-                    txtEmail.setText("");
-                    txtEmail.setForeground(Color.gray);
+                if (txtLName.getText().equals("Last Name")) {
+                    txtLName.setText("");
+                    txtLName.setForeground(Color.gray);
                 }
             }
 
             @Override
             public void focusLost(java.awt.event.FocusEvent evt) {
-                if (txtEmail.getText().isEmpty()) {
-                    txtEmail.setText("Email");
-                    txtEmail.setForeground(Color.gray);
+                if (txtLName.getText().isEmpty()) {
+                    txtLName.setText("Last Name");
+                    txtLName.setForeground(Color.gray);
                 }
             }
         });
@@ -179,8 +179,8 @@ public class Registration extends RoundedPanel {
         lblRegistration = new javax.swing.JLabel();
         lblDescLogIn = new javax.swing.JLabel();
         lblLogIn = new javax.swing.JLabel();
-        txtName = new javax.swing.JTextField();
-        txtEmail = new javax.swing.JTextField();
+        txtFName = new javax.swing.JTextField();
+        txtLName = new javax.swing.JTextField();
         txtUser = new javax.swing.JTextField();
         pwd = new javax.swing.JPasswordField();
         pwdReEnter = new javax.swing.JPasswordField();
@@ -208,13 +208,13 @@ public class Registration extends RoundedPanel {
             }
         });
 
-        txtName.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
-        txtName.setText("Full Name");
-        txtName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtFName.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
+        txtFName.setText("First Name");
+        txtFName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        txtEmail.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
-        txtEmail.setText("Email");
-        txtEmail.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+        txtLName.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
+        txtLName.setText("Last Name");
+        txtLName.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         txtUser.setFont(new java.awt.Font("URW Gothic", 0, 15)); // NOI18N
         txtUser.setText("Username");
@@ -258,9 +258,9 @@ public class Registration extends RoundedPanel {
                         .addComponent(pwd)
                         .addComponent(txtUser, javax.swing.GroupLayout.Alignment.TRAILING)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                            .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(txtFName, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(38, 38, 38)
-                            .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addComponent(txtLName, javax.swing.GroupLayout.PREFERRED_SIZE, 188, javax.swing.GroupLayout.PREFERRED_SIZE))
                         .addComponent(pwdReEnter)
                         .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
                             .addComponent(btnRegister, javax.swing.GroupLayout.PREFERRED_SIZE, 195, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -279,8 +279,8 @@ public class Registration extends RoundedPanel {
                     .addComponent(lblLogIn))
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(txtName, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(txtEmail, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(txtFName, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(txtLName, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(18, 18, 18)
                 .addComponent(txtUser, javax.swing.GroupLayout.PREFERRED_SIZE, 55, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(18, 18, 18)
@@ -306,20 +306,24 @@ public class Registration extends RoundedPanel {
     }//GEN-LAST:event_lblLogInMouseEntered
 
     private void btnRegisterActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRegisterActionPerformed
-        String fullname = txtName.getText();
-        String email = txtEmail.getText();
+        String fName = txtFName.getText();
+        String lName = txtLName.getText();
         String username = txtUser.getText();
         String pass = new String(pwd.getPassword());
         String re_pass = new String(pwdReEnter.getPassword());
 
         //incomplete
-        if (fullname.trim().isEmpty() || email.trim().isEmpty() || username.trim().isEmpty()
+        if (fName.trim().isEmpty() || lName.trim().isEmpty() || username.trim().isEmpty()
                 || pass.isEmpty() || re_pass.isEmpty()) {
 
             JOptionPane.showMessageDialog(this, "Please complete all fields!");
             return;
+        } else{
+            // Save account
+            accounts.add(new String[]{username, pass, fName, lName});
+            JOptionPane.showMessageDialog(this, "Registration Successful! Welcome, " + fName + " " + lName);
         }
-
+        
         //duplicate
         for (String[] account : accounts) {
             if (account[0].equalsIgnoreCase(username)) {
@@ -331,18 +335,12 @@ public class Registration extends RoundedPanel {
         //pass
         if (!pass.equals(re_pass)) {
             JOptionPane.showMessageDialog(this, "Passwords do not match!");
-
-            return;
         }
-
-        // Save account
-        accounts.add(new String[]{username, pass, fullname});
-        JOptionPane.showMessageDialog(this, "Registration Successful! Welcome, " + fullname);                        // TODO add your handling code here:
     }//GEN-LAST:event_btnRegisterActionPerformed
 
     private void btnClearActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnClearActionPerformed
-        txtName.setText("");
-        txtEmail.setText("");
+        txtFName.setText("");
+        txtLName.setText("");
         txtUser.setText("");
         pwd.setText("");
         pwdReEnter.setText("");        // TODO add your handling code here:
@@ -357,8 +355,8 @@ public class Registration extends RoundedPanel {
     private javax.swing.JLabel lblRegistration;
     private javax.swing.JPasswordField pwd;
     private javax.swing.JPasswordField pwdReEnter;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtName;
+    private javax.swing.JTextField txtFName;
+    private javax.swing.JTextField txtLName;
     private javax.swing.JTextField txtUser;
     // End of variables declaration//GEN-END:variables
 }
