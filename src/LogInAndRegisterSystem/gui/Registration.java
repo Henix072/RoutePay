@@ -188,6 +188,7 @@ public class Registration extends RoundedPanel {
         chkShowPass = new javax.swing.JCheckBox();
 
         setBackground(new java.awt.Color(255, 255, 255));
+        setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
         lblRegistration.setFont(new java.awt.Font("Arial", 1, 24)); // NOI18N
         lblRegistration.setForeground(new java.awt.Color(0, 153, 255));
@@ -261,7 +262,7 @@ public class Registration extends RoundedPanel {
                         .addComponent(pwdReEnter)
                         .addComponent(btnRegister, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                         .addComponent(chkShowPass, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                .addContainerGap(49, Short.MAX_VALUE))
+                .addContainerGap(47, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)

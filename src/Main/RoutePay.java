@@ -4,10 +4,14 @@
  */
 package Main;
 
+import javax.swing.JOptionPane;
+import Main.FareCalculator;
+import Effects.FlatButton;
 /**
  *
  * @author rinx
  */
+
 public class RoutePay extends javax.swing.JFrame {
     
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(RoutePay.class.getName());
@@ -15,9 +19,11 @@ public class RoutePay extends javax.swing.JFrame {
     /**
      * Creates new form RoutePay
      */
+            
     public RoutePay() {
         initComponents();
     }
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -28,27 +34,236 @@ public class RoutePay extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
+        pnlLocation = new javax.swing.JPanel();
+        pnlTitle = new javax.swing.JPanel();
+        lblLocation = new javax.swing.JLabel();
+        cmbLocation = new javax.swing.JComboBox<>();
+        pnlDestination = new javax.swing.JPanel();
+        pnlTitle1 = new javax.swing.JPanel();
+        lblDestination = new javax.swing.JLabel();
+        cmbDestination = new javax.swing.JComboBox<>();
+        title = new javax.swing.JLabel();
+        logo = new javax.swing.JLabel();
+        cmbDiscount = new javax.swing.JComboBox<>();
+        btnGetReceipt = new FlatButton("Get Receipt");
+
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setResizable(false);
+
+        jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+
+        pnlLocation.setBackground(new java.awt.Color(0, 153, 204));
+
+        pnlTitle.setBackground(new java.awt.Color(102, 102, 102));
+
+        lblLocation.setFont(new java.awt.Font("URW Gothic", 1, 24)); // NOI18N
+        lblLocation.setForeground(new java.awt.Color(255, 255, 255));
+        lblLocation.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblLocation.setText("Location");
+
+        javax.swing.GroupLayout pnlTitleLayout = new javax.swing.GroupLayout(pnlTitle);
+        pnlTitle.setLayout(pnlTitleLayout);
+        pnlTitleLayout.setHorizontalGroup(
+            pnlTitleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlTitleLayout.createSequentialGroup()
+                .addGap(130, 130, 130)
+                .addComponent(lblLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+        );
+        pnlTitleLayout.setVerticalGroup(
+            pnlTitleLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTitleLayout.createSequentialGroup()
+                .addContainerGap(17, Short.MAX_VALUE)
+                .addComponent(lblLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        cmbLocation.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
+        cmbLocation.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select your Location", "Bacoor", "Cavite City", "Kawit", "Naic", "Noveleta", "Rosario", "Tanza", "Zapote" }));
+        cmbLocation.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        javax.swing.GroupLayout pnlLocationLayout = new javax.swing.GroupLayout(pnlLocation);
+        pnlLocation.setLayout(pnlLocationLayout);
+        pnlLocationLayout.setHorizontalGroup(
+            pnlLocationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlTitle, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlLocationLayout.createSequentialGroup()
+                .addContainerGap(67, Short.MAX_VALUE)
+                .addComponent(cmbLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 311, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59))
+        );
+        pnlLocationLayout.setVerticalGroup(
+            pnlLocationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlLocationLayout.createSequentialGroup()
+                .addComponent(pnlTitle, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(43, 43, 43)
+                .addComponent(cmbLocation, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 48, Short.MAX_VALUE))
+        );
+
+        pnlDestination.setBackground(new java.awt.Color(0, 153, 204));
+        pnlDestination.setPreferredSize(new java.awt.Dimension(437, 239));
+
+        pnlTitle1.setBackground(new java.awt.Color(102, 102, 102));
+
+        lblDestination.setFont(new java.awt.Font("URW Gothic", 1, 24)); // NOI18N
+        lblDestination.setForeground(new java.awt.Color(255, 255, 255));
+        lblDestination.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblDestination.setText("Destination");
+
+        javax.swing.GroupLayout pnlTitle1Layout = new javax.swing.GroupLayout(pnlTitle1);
+        pnlTitle1.setLayout(pnlTitle1Layout);
+        pnlTitle1Layout.setHorizontalGroup(
+            pnlTitle1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTitle1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addComponent(lblDestination, javax.swing.GroupLayout.PREFERRED_SIZE, 168, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(123, 123, 123))
+        );
+        pnlTitle1Layout.setVerticalGroup(
+            pnlTitle1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlTitle1Layout.createSequentialGroup()
+                .addContainerGap(17, Short.MAX_VALUE)
+                .addComponent(lblDestination, javax.swing.GroupLayout.PREFERRED_SIZE, 48, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
+        );
+
+        cmbDestination.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
+        cmbDestination.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select Destination", "Bacoor", "Cavite City", "Kawit", "Naic", "Noveleta", "Rosario", "Tanza", "Zapote" }));
+        cmbDestination.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        javax.swing.GroupLayout pnlDestinationLayout = new javax.swing.GroupLayout(pnlDestination);
+        pnlDestination.setLayout(pnlDestinationLayout);
+        pnlDestinationLayout.setHorizontalGroup(
+            pnlDestinationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addComponent(pnlTitle1, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, pnlDestinationLayout.createSequentialGroup()
+                .addContainerGap(67, Short.MAX_VALUE)
+                .addComponent(cmbDestination, javax.swing.GroupLayout.PREFERRED_SIZE, 311, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(59, 59, 59))
+        );
+        pnlDestinationLayout.setVerticalGroup(
+            pnlDestinationLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(pnlDestinationLayout.createSequentialGroup()
+                .addComponent(pnlTitle1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(41, 41, 41)
+                .addComponent(cmbDestination, javax.swing.GroupLayout.PREFERRED_SIZE, 77, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 50, Short.MAX_VALUE))
+        );
+
+        title.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assets/title.png"))); // NOI18N
+        title.setText("title");
+
+        logo.setIcon(new javax.swing.ImageIcon(getClass().getResource("/assets/logo.png"))); // NOI18N
+        logo.setText("logo");
+
+        cmbDiscount.setFont(new java.awt.Font("Verdana", 0, 14)); // NOI18N
+        cmbDiscount.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Select your Discount", "Student", "PWD", "Senior Citizen", "None" }));
+        cmbDiscount.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+
+        btnGetReceipt.setBackground(new java.awt.Color(51, 204, 255));
+        btnGetReceipt.setFont(new java.awt.Font("Verdana", 1, 18)); // NOI18N
+        btnGetReceipt.setText("Get Receipt");
+        btnGetReceipt.addActionListener(this::btnGetReceiptActionPerformed);
+
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(54, 54, 54)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(logo, javax.swing.GroupLayout.PREFERRED_SIZE, 119, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(234, 234, 234)
+                        .addComponent(title, javax.swing.GroupLayout.PREFERRED_SIZE, 281, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addContainerGap(422, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addComponent(pnlLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                        .addComponent(pnlDestination, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(62, 62, 62))))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(cmbDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 260, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(417, 417, 417))
+                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                        .addComponent(btnGetReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 292, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addGap(397, 397, 397))))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(19, 19, 19)
+                        .addComponent(title))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(36, 36, 36)
+                        .addComponent(logo)))
+                .addGap(26, 26, 26)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(pnlDestination, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(pnlLocation, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(cmbDiscount, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(18, 18, 18)
+                .addComponent(btnGetReceipt, javax.swing.GroupLayout.PREFERRED_SIZE, 80, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(27, Short.MAX_VALUE))
+        );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1093, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 584, Short.MAX_VALUE)
+            .addComponent(jPanel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
         );
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnGetReceiptActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGetReceiptActionPerformed
+        // TODO add your handling code here:
+        String location = (String) cmbLocation.getSelectedItem();
+        String destination = (String) cmbDestination.getSelectedItem();
+        String discount = (String) cmbDiscount.getSelectedItem();
+        
+        if(cmbLocation.getSelectedIndex() == 0 || cmbDestination.getSelectedIndex() == 0 || cmbDiscount.getSelectedIndex() == 0){
+            JOptionPane.showMessageDialog(this, "Please select a location, destination and discount");
+            return;
+        }
+        double distance = FareCalculator.getDistance(location, destination);
+        double baseFare = FareCalculator.getBaseFare(distance);
+        double rate = FareCalculator.getDiscountRate(discount);
+        System.out.println("[" + discount + "] rate=" + rate);
+        double finalFare = baseFare - (baseFare * rate);
+
+        Receipt receipt = new Receipt(this, location, destination, distance,
+                              discount, rate, baseFare, finalFare);
+        System.out.println(location + " -> " + destination + " | distance=" + distance + " | base=" + baseFare);
+        receipt.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_btnGetReceiptActionPerformed
+
     /**
      * @param args the command line arguments
      */
+     public javax.swing.Icon getLogoIcon(){
+        return logo.getIcon();
+    }
+    
+    public javax.swing.Icon getTitleIcon(){
+        return title.getIcon();
+    }
+    
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
@@ -72,5 +287,18 @@ public class RoutePay extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnGetReceipt;
+    private javax.swing.JComboBox<String> cmbDestination;
+    private javax.swing.JComboBox<String> cmbDiscount;
+    private javax.swing.JComboBox<String> cmbLocation;
+    private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblDestination;
+    private javax.swing.JLabel lblLocation;
+    private javax.swing.JLabel logo;
+    private javax.swing.JPanel pnlDestination;
+    private javax.swing.JPanel pnlLocation;
+    private javax.swing.JPanel pnlTitle;
+    private javax.swing.JPanel pnlTitle1;
+    private javax.swing.JLabel title;
     // End of variables declaration//GEN-END:variables
 }

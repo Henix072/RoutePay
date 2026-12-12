@@ -112,6 +112,7 @@ import Main.RoutePay;
         lblClickHere = new javax.swing.JLabel();
 
         setBackground(new java.awt.Color(255, 255, 255));
+        setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
         setPreferredSize(new java.awt.Dimension(500, 519));
 
         pnlBg.setBackground(new java.awt.Color(255, 255, 255));
